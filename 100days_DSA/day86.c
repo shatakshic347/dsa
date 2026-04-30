@@ -1,0 +1,32 @@
+#include <stdio.h>
+
+int integerSqrt(int n) {
+    int low = 0, high = n;
+    int ans = 0;
+
+    while (low <= high) {
+        int mid = (low + high) / 2;
+
+        if ((long long)mid * mid == n) {
+            return mid;  // exact square root
+        }
+        else if ((long long)mid * mid < n) {
+            ans = mid;   // store possible answer
+            low = mid + 1;
+        }
+        else {
+            high = mid - 1;
+        }
+    }
+
+    return ans;
+}
+
+int main() {
+    int n;
+    scanf("%d", &n);
+
+    printf("%d", integerSqrt(n));
+
+    return 0;
+}
